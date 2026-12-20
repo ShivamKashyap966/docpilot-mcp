@@ -85,27 +85,34 @@ Use the @ symbol followed by a document ID to include document content in your q
 
 ### Commands
 
-Use the / prefix to execute commands defined in the MCP server:
+Use the `/` prefix to execute prompts defined in the MCP server:
 
 ```
 > /format deposition.md
+> /summarize report.pdf
 ```
 
 Commands will auto-complete when you press Tab.
+
+## Implemented MCP Features
+
+### Tools (`mcp_server.py`)
+- `read_doc_contents`: Read the contents of a document by ID.
+- `edit_document`: Replace text inside a document by ID.
+
+### Resources (`mcp_server.py`)
+- `docs://documents`: Returns the list of available document IDs as JSON.
+- `docs://documents/{doc_id}`: Returns the plain-text contents of a specific document.
+
+### Prompts (`mcp_server.py`)
+- `format`: Rewrites a document in Markdown format using `edit_document`.
+- `summarize`: Reads a document with `read_doc_contents` and produces a concise summary.
+
+### Client (`mcp_client.py`)
+- `list_tools`, `call_tool`, `list_prompts`, `get_prompt`, and `read_resource` connected over stdio transport.
 
 ## Development
 
 ### Adding New Documents
 
 Edit the `mcp_server.py` file to add new documents to the `docs` dictionary.
-
-### Implementing MCP Features
-
-To fully implement the MCP features:
-
-1. Complete the TODOs in `mcp_server.py`
-2. Implement the missing functionality in `mcp_client.py`
-
-### Linting and Typing Check
-
-There are no lint or type checks implemented.

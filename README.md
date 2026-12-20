@@ -11,10 +11,16 @@ MCP Chat is a command-line interface application that enables interactive chat c
 
 ### Step 1: Configure the environment variables
 
-1. Create or edit the `.env` file in the project root and verify that the following variables are set correctly:
+1. Copy `.env.example` to `.env` in the project root and add your API key:
+
+```bash
+cp .env.example .env
+```
 
 ```
+CLAUDE_MODEL="claude-sonnet-4-20250514"
 ANTHROPIC_API_KEY=""  # Enter your Anthropic API secret key
+USE_UV=1              # Set to 0 if not using uv
 ```
 
 ### Step 2: Install dependencies

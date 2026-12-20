@@ -81,7 +81,25 @@ def format_document(
     return [base.UserMessage(prompt)]
 
 
-# TODO: Write a prompt to summarize a doc
+@mcp.prompt(
+    name="summarize",
+    description="Summarizes the contents of a document concisely.",
+)
+def summarize_document(
+    doc_id: str = Field(description="Id of the document to summarize"),
+) -> list[base.Message]:
+    prompt = f"""
+    Your goal is to write a clear, concise summary of a document.
+
+    The id of the document you need to summarize is:
+    <document_id>
+    {doc_id}
+    </document_id>
+
+    Use the 'read_doc_contents' tool to read the document first. Then provide a brief summary highlighting the key points.
+    """
+
+    return [base.UserMessage(prompt)]
 
 
 if __name__ == "__main__":
